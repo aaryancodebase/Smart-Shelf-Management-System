@@ -1,0 +1,112 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #121212;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.card.low {
+    border: 2px solid red;
+}
+
+.quantity {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.status {
+    margin-bottom: 10px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.add {
+    background: #28a745;
+    color: white;
+}
+
+.remove {
+    background: #dc3545;
+    color: white;
+}
+
+table {
+    margin: 30px auto;
+    border-collapse: collapse;
+    width: 80%;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #444;
+}
+
+.alert {
+    background: #ff4d4d;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.graph {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.big-graph {
+    margin: 20px auto;
+    width: 60%;
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.big-graph img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.alert {
+    background: #ff4d4d;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}

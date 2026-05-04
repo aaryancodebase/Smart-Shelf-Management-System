@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Shelf Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Smart Shelf Dashboard</h1>
+
+{% if low_stock_items %}
+<div class="alert">
+    ⚠ Low Stock: {{ low_stock_items | join(', ') }}
+</div>
+{% endif %}
+
+<!-- 🔥 GRAPH SECTION -->
+{% if selected_item and graphs.get(selected_item) %}
+<div class="big-graph">
+    <h3>{{ selected_item }} Usage</h3>
+    <img src="{{ graphs[selected_item] }}">
+</div>
+{% endif %}
+
+<div class="container">
+
+    {% for item in items %}
+    <a href="/?item={{ item.name }}" class="card-link">
+        <div class="card {% if item.is_low_stock() %}low{% endif %}">
+            <h2>{{ item.name }}</h2>
+
+            <p class="quantity">{{ item.get_item_count() }} items</p>
+
+            <p class="status">
+                {% if item.is_low_stock() %}
+                    Low Stock
+                {% else %}
+                    In Stock
+                {% endif %}
+            </p>
+
+            <div class="buttons">
+                <form method="POST" action="/update">
+                    <input type="hidden" name="item" value="{{ item.name }}">
+                    <input type="hidden" name="action" value="add">
+                    <button class="add">+</button>
+                </form>
+
+                <form method="POST" action="/update">
+                    <input type="hidden" name="item" value="{{ item.name }}">
+                    <input type="hidden" name="action" value="remove">
+                    <button class="remove">−</button>
+                </form>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+
+</div>
+
+<h2>Recent Activity</h2>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Time</th>
+    </tr>
+
+    {% for log in logs %}
+    <tr>
+        <td>{{ log[1] }}</td>
+        <td>{{ log[2] }}</td>
+        <td>{{ log[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
